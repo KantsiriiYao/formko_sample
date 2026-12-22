@@ -15,7 +15,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Sarabun,system
 h1,h2,h3{font-family:Prompt,Sarabun,sans-serif;line-height:1.15;margin:0}
 input,select,textarea,button{font:inherit;font-size:16px;color:inherit}
 .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-@media print{header,.top,#p-form,#p-guide,.pnote,.toast{display:none!important}#p-print{display:block!important}body{background:#fff}main{padding:0}.wrap{max-width:none;padding:0}.sheet{border:0;max-width:none;font-size:14px}.sheet .imgs td{height:260px}.sheet .imgs img{height:250px}.sheet .swg img{height:220px}.sheet table,.sheet .swg,.sheet .wbox{break-inside:avoid}@page{size:A4;margin:10mm}}
+@media print{header,.top,#p-form,#p-guide,.pnote,.toast{display:none!important}#p-print{display:block!important}body{background:#fff}main{padding:0}.wrap{max-width:none;padding:0}.sheet{border:0;max-width:none;font-size:14px}.sheet .swg img{height:220px}.sheet table,.sheet .swg,.sheet .wbox{break-inside:avoid}@page{size:A4;margin:10mm}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -81,7 +81,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
 .pic{border:1px dashed var(--line);border-radius:12px;padding:10px;text-align:center}
 .pic .ph{background:var(--mint);color:var(--mintInk);font-weight:700;border-radius:8px;padding:6px;margin-bottom:8px}
-.pic img{width:100%;aspect-ratio:4/3;object-fit:contain;background:light-dark(#f4f5fa,#10132a);border-radius:8px;display:block;margin-top:8px}
+.pic img{width:100%;aspect-ratio:3/4;object-fit:contain;background:light-dark(#f4f5fa,#10132a);border-radius:8px;display:block;margin-top:8px}
 .pic input{min-height:0;padding:6px;font-size:14px}
 .top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
 .note{font-size:14px;color:var(--mut)}
@@ -174,8 +174,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .sheet .swg figure{margin:0;border:1px solid #c7cad8;border-left:0;border-top:0;padding:8px;text-align:center}
 .sheet .swg img{width:100%;height:300px;object-fit:contain;display:block}
 .sheet .swg figcaption{font-size:16px;margin-top:6px}
-.sheet .imgs td{height:360px;text-align:center;vertical-align:middle;padding:6px}
-.sheet .imgs img{width:100%;height:340px;object-fit:contain}
+.sheet .imgs .im{height:120px;text-align:center;vertical-align:middle;padding:4px}
+.sheet .imgs img{max-width:100%;height:auto}
 .sheet .sid{font-size:14px;color:#555;font-weight:400;display:block}
 .pnote{text-align:center;color:var(--mut);font-size:14px;margin:0 0 10px}
 .scrollx{overflow-x:auto}
@@ -210,7 +210,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
    <li><b>เช็กผ้าก่อนตัด:</b> ช่างตัดหยิบผ้าแล้วเทียบกับรหัส สี ล็อต และรูปในใบงาน ตรงครบค่อยติ๊กและลงชื่อ ถ้าไม่ตรงห้ามตัด ให้แจ้งผู้ประสานงานก่อน</li>
    <li><b>03 ไซส์ตัวอย่าง:</b> ใส่สัดส่วนตัวจริงที่ใช้วัด (อก เอว สะโพก) เลือกหน่วยทุกแถว จะได้ไม่สับสนระหว่าง ซม. กับนิ้ว</li>
    <li><b>04 อุปกรณ์ตกแต่ง / อะไหล่:</b> ตำแหน่งให้เขียนชัด เช่น "อกซ้าย ห่างตะเข็บไหล่ 7 ซม." ไม่มีรายการไหนให้เว้นว่างไว้ · ตัวอย่างอ้างอิงคือของจริงที่ลูกค้าให้มาเทียบ</li>
-   <li><b>05 รูปอ้างอิง:</b> ใส่อย่างน้อยด้านหน้ากับด้านหลัง ถ้ามีสกรีนหรือปัก ใส่รูปลายด้วย</li>
+   <li><b>05 รูปอ้างอิง:</b> ใส่รูปเต็มตัวด้านหน้ากับด้านหลังทุกงาน · ถ้ามีสกรีน ปัก หรืออะไหล่ ใส่รูปเต็มตัวที่ทำเครื่องหมายตำแหน่งไว้ ทั้งหน้าและหลัง และรูประยะใกล้ของลายหรืออะไหล่ · ใช้ไฟล์ต้นฉบับ อย่าใช้รูปที่แคปหน้าจอหรือบันทึกจากแชต เพราะจะไม่ชัด</li>
    <li><b>06 ผลตัวอย่าง:</b> เปลี่ยนสถานะทุกครั้ง ถ้าลูกค้าให้แก้ เขียนลงหมายเหตุให้ครบในใบ ไม่ใช่ "ตามที่คุยในไลน์"</li>
   </ol>
  </div>
@@ -237,10 +237,10 @@ const COLS={
  acc:[['det','รายละเอียด / รหัส'],['cs','สี / ขนาด'],['pos','ตำแหน่ง'],['qty','จำนวน / หน่วย']]
 };
 const NAME={fab:'รายการ',size:'ไซส์',acc:'รายการ'};
-const blank=()=>({fab:[{n:'ผ้าหลัก'},{n:'ผ้าซับใน'},{n:'วัตถุดิบอื่น ๆ'}],size:[{n:'',unit:'ซม.'},{n:'',unit:'ซม.'},{n:'',unit:'ซม.'}],acc:[{n:'สกรีน'},{n:'ปัก'},{n:'อะไหล่'},{n:'ตัวอย่างอ้างอิง'}],pics:{}});
+const blank=()=>({fab:[{n:'ผ้าหลัก'},{n:'ผ้าซับใน'},{n:'วัตถุดิบอื่น ๆ'}],size:[{n:'',unit:'ซม.'},{n:'',unit:'ซม.'},{n:'',unit:'ซม.'}],acc:[{n:'สกรีน'},{n:'ปัก'},{n:'อะไหล่'},{n:'ตัวอย่างอ้างอิง'}],pics:{},small:{}});
 let S=blank();
 const WARN=['ระวังทิศทางยืดของผ้า ตัดตามแนวยืด','ระวังทิศทางลาย / ลายต้องต่อกัน','ระวังด้านหน้า-ด้านหลังผ้า','ห้ามรีดร้อน ใช้ความร้อนต่ำ','ผ้าลื่น ระวังเลื่อนตอนตัด','ผ้าสีตก ห้ามวางทับผ้าสีอ่อน','ตำแหน่งสกรีน / ปักต้องตรงตามรูป','ใช้ด้ายยืด และสีด้ายตามผ้า'];
-const PICS=[['front','ด้านหน้า'],['back','ด้านหลัง'],['detail','สกรีน / อะไหล่']];
+const PICS=[['front','ด้านหน้า เต็มตัว'],['back','ด้านหลัง เต็มตัว'],['ตำแหน่ง-ด้านหน้า','ตำแหน่งสกรีน / อะไหล่ ด้านหน้า (เต็มตัว)'],['ตำแหน่ง-ด้านหลัง','ตำแหน่งสกรีน / อะไหล่ ด้านหลัง (เต็มตัว)'],['detail','สกรีน / อะไหล่ ระยะใกล้']];
 
 function field(k,i,c,label,v){
  if(c==='unit')return `<label>${label}<select data-k="${k}" data-i="${i}" data-c="${c}">${['ซม.','นิ้ว'].map(u=>`<option${u===v?' selected':''}>${u}</option>`).join('')}</select></label>`;
@@ -256,13 +256,24 @@ function drawWarn(){$('wlist').innerHTML=WARN.map((w,i)=>`<label><input type="ch
 drawWarn();
 function drawAll(){['fab','size','acc'].forEach(drawRows);drawPics()}
 
-function shrink(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.88))};im.src=r.result};r.readAsDataURL(file)}
+function loadImg(file,cb){const bad=()=>toast('เปิดรูปนี้ไม่ได้ ลองใช้ไฟล์ JPG หรือ PNG');const r=new FileReader();r.onerror=bad;r.onload=()=>{const im=new Image();im.onerror=bad;im.onload=()=>cb(im,r.result);im.src=r.result};r.readAsDataURL(file)}
+function drawImg(im,max,q){const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)}
+function shrink(file,cb){loadImg(file,im=>cb(drawImg(im,2000,.92)))}
+// รูปงาน: เก็บไฟล์ต้นฉบับถ้าไม่เกิน 3.5 MB ใหญ่กว่านั้นย่อเหลือ 3000px · small ใช้ใน PDF
+function picFull(file,cb){loadImg(file,(im,src)=>{const keep=/^image\/(jpeg|png)$/.test(file.type)&&file.size<=3.5e6;cb(keep?src:drawImg(im,3000,.93),{u:drawImg(im,1800,.9),w:im.width,h:im.height})})}
+function picTables(pdf){
+ const img=([k,l],W,H)=>{const s=S.small[k];if(!s)return '';const r=Math.min(W/s.w,H/s.h);return '<img src="'+(pdf?s.u:S.pics[k])+'" alt="รูป'+l+'" style="width:'+Math.round(s.w*r)+'px">'};
+ const bar=(t,n)=>'<tr class="sb"><td colspan="'+n+'">05&nbsp;&nbsp; '+t+'</td></tr>';
+ const two=(t,a,b)=>'<table class="imgs">'+bar(t,2)+'<tr><th>'+a[1]+'</th><th>'+b[1]+'</th></tr><tr><td class="im">'+img(a,410,620)+'</td><td class="im">'+img(b,410,620)+'</td></tr></table>';
+ const [f,b,pf,pb,d]=PICS;
+ return two('รูปอ้างอิง',f,b)+(S.small[pf[0]]||S.small[pb[0]]?two('ตำแหน่งสกรีน / อะไหล่',pf,pb):'')+(S.small[d[0]]?'<table class="imgs">'+bar(d[1],1)+'<tr><td class="im">'+img(d,820,620)+'</td></tr></table>':'');
+}
 function fields(){const o={};document.querySelectorAll('#f [id]').forEach(e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.tagName)&&e.type!=='file')o[e.id]=e.type==='checkbox'?e.checked:e.value});return o}
 function save(){window.claude?.hot?.snapshot?.(()=>({fab:S.fab,size:S.size,acc:S.acc,f:fields()}))}
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2400)}
 const v=id=>$(id).value.trim();
 
-function sheet(){
+function sheet(pdf){
  const cell=x=>esc(x||'');
  const sid=SID||'รหัสออกหลังบันทึก';
  const info=[['ลูกค้า / แบรนด์',v('cust'),'วันที่ขอ',thDate(v('dReq'))],['ชื่อสินค้า / รุ่น',v('prod'),'สี',v('color')],['ประเภทสินค้า',v('ptype'),'กำหนดส่ง',thDate(v('dDue'))],['สถานที่ผลิต',v('place'),'อ้างอิงงาน',v('ref')]];
@@ -279,11 +290,7 @@ function sheet(){
  <tr class="sb"><td colspan="6">03&nbsp;&nbsp; ไซส์ตัวอย่าง</td></tr>${tbl('size',['ไซส์ตัวอย่าง','จำนวน (ตัว)','อก','เอว','สะโพก','หน่วยวัด'])}
  </table><table>
  <tr class="sb"><td colspan="5">04&nbsp;&nbsp; อุปกรณ์ตกแต่ง / อะไหล่ และตัวอย่างอ้างอิง</td></tr>${tbl('acc',['รายการ','รายละเอียด / รหัส','สี / ขนาด','ตำแหน่ง','จำนวน / หน่วย'])}
- </table><table class="imgs">
- <tr class="sb"><td colspan="3">05&nbsp;&nbsp; รูปอ้างอิง</td></tr>
- <tr>${PICS.map(([,l])=>`<th>${l}</th>`).join('')}</tr>
- <tr>${PICS.map(([k,l])=>`<td>${S.pics[k]?`<img src="${S.pics[k]}" alt="รูป${l}">`:''}</td>`).join('')}</tr>
- </table><table>
+ </table>${picTables(pdf)}<table>
  <tr class="sb"><td colspan="4">06&nbsp;&nbsp; ผู้รับผิดชอบและผลตัวอย่าง</td></tr>
  <tr><td class="lb">ผู้ขอ</td><td>${cell(v('by'))}</td><td class="lb">ช่างแพทเทิร์น</td><td>${cell(v('pat'))}</td></tr>
  <tr><td class="lb">สถานะ</td><td colspan="3">${cell(v('status'))}</td></tr>
@@ -298,7 +305,7 @@ $('toPrint').addEventListener('click',()=>show('print'));
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.k){S[t.dataset.k][t.dataset.i][t.dataset.c]=t.value}save()});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.k){S[t.dataset.k][t.dataset.i][t.dataset.c]=t.value;save()}
  if(t.dataset.fabimg&&t.files[0]){const i=+t.dataset.fabimg;shrink(t.files[0],u=>{S.fab[i].img=u;drawRows('fab');save()})}
- if(t.dataset.pic&&t.files[0]){const k=t.dataset.pic;shrink(t.files[0],u=>{S.pics[k]=u;drawPics()})}});
+ if(t.dataset.pic&&t.files[0]){const k=t.dataset.pic;picFull(t.files[0],(u,s)=>{S.pics[k]=u;S.small[k]=s;drawPics()})}});
 document.addEventListener('click',e=>{const t=e.target;
  if(t.dataset.add){S[t.dataset.add].push(t.dataset.add==='size'?{n:'',unit:'ซม.'}:{n:''});drawRows(t.dataset.add);save()}
  if(t.dataset.del){S[t.dataset.del].splice(+t.dataset.i,1);drawRows(t.dataset.del);save()}});
@@ -313,7 +320,9 @@ $('f').addEventListener('submit',e=>{e.preventDefault();
  SID='';sheet();
  const warns=WARN.filter((w,i)=>$('w'+i).checked);if(v('warnMore'))warns.push(...v('warnMore').split('\n').filter(Boolean));
  const payload={sheetHtml:'',f:fields(),warns,fab:S.fab,size:S.size,acc:S.acc,pics:S.pics,css:[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n')};
- sheet();payload.sheetHtml=$('sheet').outerHTML;fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify(payload)}).then(r=>r.json()).then(d=>{
+ sheet(true);payload.sheetHtml=$('sheet').outerHTML;sheet();const body=JSON.stringify(payload);
+ if(body.length>45e6){$('msg').textContent='รูปรวมกันใหญ่เกินไป ลดขนาดหรือจำนวนรูปแล้วบันทึกใหม่';$('msg').style.color='var(--warn)';btn.disabled=false;return}
+ fetch(SCRIPT_URL,{method:'POST',body}).then(r=>r.json()).then(d=>{
   if(!d.ok)throw new Error(d.error||'บันทึกไม่สำเร็จ');
   SID=d.id;$('msg').innerHTML=`บันทึกแล้ว รหัส <b>${esc(d.id)}</b> · <a href="${esc(d.folderUrl)}" target="_blank" rel="noopener">เปิดโฟลเดอร์งาน</a> · <a href="${esc(d.pdfUrl)}" target="_blank" rel="noopener">เปิด PDF</a>`;
   toast('บันทึกลง Google Sheet + Drive แล้ว');show('print');
