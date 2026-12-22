@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ใบงานตัวอย่าง Formko</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="แบบฟอร์มขอขึ้นตัวอย่างของโรงงานเสื้อผ้า กรอกข้อมูลลูกค้า ผ้าและวัตถุดิบ ไซส์ตัวอย่าง อุปกรณ์ตกแต่ง และรูปอ้างอิง แล้วดูใบงานที่จัดหน้าเหมือนแบบฟอร์มกระดาษพร้อมพิมพ์ มีแท็บวิธีกรอก หน้าตาเป็นแถบหัวข้อสีน้ำเงินกรมท่ากับหัวตารางสีเขียวอ่อน">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&family=Prompt:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f5fa,#0f1124);--card:light-dark(#fff,#181b36);--ink:light-dark(#151833,#eceefa);--mut:light-dark(#5b5f7a,#a5a9c6);--line:light-dark(#d9dbe8,#2c3058);--navy:#242960;--mint:light-dark(#dcf1e7,#173a2b);--mintInk:light-dark(#06693A,#7fdcaa);--green:#06693A;--warn:light-dark(#b4231f,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Sarabun,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Prompt,Sarabun,sans-serif;line-height:1.15;margin:0}
+input,select,textarea,button{font:inherit;font-size:16px;color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+@media print{header,.top,#p-form,#p-guide,.pnote,.toast{display:none!important}#p-print{display:block!important}body{background:#fff}main{padding:0}.wrap{max-width:none;padding:0}.sheet{border:0;max-width:none;font-size:14px}.sheet .imgs td{height:260px}.sheet .imgs img{height:250px}.sheet .swg img{height:220px}.sheet table,.sheet .swg,.sheet .wbox{break-inside:avoid}@page{size:A4;margin:10mm}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#fff;padding:22px 0 0}
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px}
+header h1{font-size:clamp(26px,4.6vw,40px)}
+header .logo{background:#fff;border-radius:12px;padding:6px 12px;display:inline-flex}
+header .logo img{height:52px;width:auto;display:block}
+header p{color:#cfd2f2;margin:6px 0 14px}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs button{background:none;border:0;color:#cfd2f2;padding:12px 16px;min-height:44px;border-radius:10px 10px 0 0;cursor:pointer;font-weight:600;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid #fff}
+</style>
+<header>
+ <div class="wrap">
+  <div class="hd"><h1>แบบฟอร์มขอขึ้นตัวอย่าง</h1><span class="logo"><img id="logo" src="data:image/webp;base64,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" alt="โลโก้ Formko Garment"></span></div>
+  <p>1 ใบต่อ 1 แบบ · กรอกครบ 5 ส่วนแล้วส่งให้ช่างแพทเทิร์น</p>
+  <div class="tabs" role="tablist">
+   <button role="tab" aria-selected="true" data-p="form">กรอกฟอร์ม</button>
+   <button role="tab" aria-selected="false" data-p="print">ใบงานพร้อมพิมพ์</button>
+   <button role="tab" aria-selected="false" data-p="guide">วิธีกรอก</button>
+  </div>
+ </div>
+</header>
+
+<style>
+main{padding:20px 0 60px}
+.pane[hidden]{display:none}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 16px;overflow:hidden}
+.bar{background:var(--navy);color:#fff;padding:10px 16px;font-family:Prompt,sans-serif;font-weight:600;font-size:17px;display:flex;gap:12px}
+.bar b{opacity:.75}
+.body{padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+label{display:block;font-weight:600;font-size:15px}
+label small{font-weight:400;color:var(--mut)}
+.req{color:var(--warn)}
+input,select,textarea{width:100%;margin-top:4px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:light-dark(#fff,#10132a);min-height:44px}
+textarea{min-height:70px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--mintInk);outline-offset:1px}
+.rows{display:grid;gap:10px}
+.row{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row .rh{background:var(--mint);color:var(--mintInk);font-weight:700;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.row .rh input{margin:0;min-height:36px;max-width:240px;background:transparent;border-color:transparent;font-weight:700;color:inherit;padding:4px 6px}
+.row .rh input:focus{background:light-dark(#fff,#10132a);border-color:var(--line)}
+.row .rb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;padding:10px 12px 12px}
+.sw{grid-column:1/-1;width:100%;max-width:420px;aspect-ratio:4/3;object-fit:contain;background:light-dark(#f4f5fa,#10132a);border-radius:10px;border:1px solid var(--line)}
+.chk{margin-top:14px;border:2px solid var(--mintInk);border-radius:12px;padding:12px;background:var(--mint)}
+.cb{display:flex;align-items:center;gap:8px;min-height:44px}.cb input{width:22px;height:22px;min-height:0;margin:0}
+.warnsec{border:2px solid var(--warn)}
+.warnbar{background:var(--warn)}
+.wlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:6px 14px}
+.wlist label{display:flex;align-items:center;gap:8px;font-weight:400;min-height:40px}
+.wlist input{width:22px;height:22px;min-height:0;margin:0;flex:none}
+.x{background:none;border:0;color:var(--mintInk);cursor:pointer;min-height:36px;padding:0 6px;font-weight:600}
+.btn{border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:600;background:var(--navy);color:#fff}
+.btn.alt{background:none;border:1px solid var(--line);color:var(--ink)}
+.btn.go{background:var(--green)}
+.add{margin-top:10px}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.pic{border:1px dashed var(--line);border-radius:12px;padding:10px;text-align:center}
+.pic .ph{background:var(--mint);color:var(--mintInk);font-weight:700;border-radius:8px;padding:6px;margin-bottom:8px}
+.pic img{width:100%;aspect-ratio:4/3;object-fit:contain;background:light-dark(#f4f5fa,#10132a);border-radius:8px;display:block;margin-top:8px}
+.pic input{min-height:0;padding:6px;font-size:14px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.note{font-size:14px;color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--green);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;display:none;z-index:5}
+</style>
+<main class="wrap">
+
+<section class="pane" id="p-form">
+ <div class="top">
+  <button class="btn alt" type="button" id="demo">เติมตัวอย่างให้ดู</button>
+  <button class="btn alt" type="button" id="clear">ล้างฟอร์ม</button>
+  <span class="note">ปุ่มเติมตัวอย่างใส่ข้อมูลสมมติ ไว้ดูว่ากรอกครบแล้วหน้าตาเป็นยังไง</span>
+ </div>
+ <form id="f" novalidate>
+
+  <div class="sec"><div class="bar"><b>01</b>ข้อมูลการขอขึ้นตัวอย่าง</div><div class="body grid">
+   <label>ลูกค้า / แบรนด์ <span class="req">*</span><input id="cust" required></label>
+   <label>วันที่ขอ <span class="req">*</span><input id="dReq" type="date" required></label>
+   <label>ชื่อสินค้า / รุ่น <span class="req">*</span><input id="prod" required></label>
+   <label>สี<input id="color"></label>
+   <label>ประเภทสินค้า <span class="req">*</span><select id="ptype" required><option value="">เลือก</option><option>ชุดว่ายน้ำ</option><option>สปอร์ตบรา</option><option>เลกกิ้ง / กางเกง</option><option>เสื้อออกกำลังกาย</option><option>ชุดเซ็ต</option><option>อื่น ๆ</option></select></label>
+   <label>กำหนดส่ง <span class="req">*</span><input id="dDue" type="date" required></label>
+   <label>สถานที่ผลิต<select id="place"><option>ในโรงงาน Formko</option><option>ส่งซัพ</option></select></label>
+   <label>อ้างอิงงาน <small>(รหัสออเดอร์ / ใบเสนอราคา / งานเดิม)</small><input id="ref"></label>
+  </div></div>
+
+  <div class="sec warnsec"><div class="bar warnbar"><b>!</b>ข้อควรระวัง <span class="note" style="color:#ffe1dc">(พิมพ์เด่นบนใบงาน ช่างเห็นก่อนลงมือ)</span></div><div class="body">
+   <div class="wlist" id="wlist"></div>
+   <label style="margin-top:12px">ข้อควรระวังอื่น ๆ<textarea id="warnMore" placeholder="เช่น ลูกค้าเน้นเรื่องเส้นขาเว้าต้องเท่ากันสองข้าง"></textarea></label>
+  </div></div>
+
+  <div class="sec"><div class="bar"><b>02</b>ผ้าและวัตถุดิบ</div><div class="body">
+   <div class="rows" id="fabList"></div>
+   <button class="btn alt add" type="button" data-add="fab">+ เพิ่มวัตถุดิบ</button>
+   <div class="chk">
+    <b>เช็กผ้าก่อนตัด</b> <span class="note">ช่างตัดเทียบผ้าที่หยิบกับรหัส สี ล็อต และรูปข้างบน ตรงครบแล้วค่อยติ๊ก</span>
+    <div class="grid" style="margin-top:8px">
+     <label class="cb"><input type="checkbox" id="fabOk"> ผ้าที่หยิบตรงกับใบงาน</label>
+     <label>ผู้เช็ก<input id="fabBy"></label>
+     <label>วันที่เช็ก<input id="fabDate" type="date"></label>
+    </div>
+   </div>
+  </div></div>
+
+  <div class="sec"><div class="bar"><b>03</b>ไซส์ตัวอย่าง</div><div class="body">
+   <div class="rows" id="sizeList"></div>
+   <button class="btn alt add" type="button" data-add="size">+ เพิ่มไซส์</button>
+  </div></div>
+
+  <div class="sec"><div class="bar"><b>04</b>อุปกรณ์ตกแต่ง / อะไหล่ และตัวอย่างอ้างอิง</div><div class="body">
+   <div class="rows" id="accList"></div>
+   <button class="btn alt add" type="button" data-add="acc">+ เพิ่มรายการ</button>
+  </div></div>
+
+  <div class="sec"><div class="bar"><b>05</b>รูปอ้างอิง</div><div class="body pics" id="pics"></div></div>
+
+  <div class="sec"><div class="bar"><b>06</b>ผู้รับผิดชอบและผลตัวอย่าง</div><div class="body">
+   <div class="grid">
+    <label>ผู้ขอ / ผู้ประสานงาน<input id="by"></label>
+    <label>ช่างแพทเทิร์น<input id="pat"></label>
+    <label>สถานะ<select id="status"><option>รอทำแพทเทิร์น</option><option>กำลังทำตัวอย่าง</option><option>ส่งลูกค้าดู</option><option>ลูกค้าให้แก้</option><option>อนุมัติแล้ว</option><option>ยกเลิก</option></select></label>
+   </div>
+   <label style="margin-top:12px">หมายเหตุ / สิ่งที่ต้องแก้ <small>(ถ้าลูกค้าให้แก้ เขียนว่าแก้อะไร จุดไหน กี่ ซม.)</small><textarea id="note"></textarea></label>
+  </div></div>
+
+  <div class="top">
+   <button class="btn go" type="submit">บันทึก</button>
+   <button class="btn" type="button" id="toPrint">ดูใบงานพร้อมพิมพ์</button>
+   <button class="btn alt" type="button" id="doPrint">พิมพ์ / บันทึก PDF</button>
+   <span class="note" id="msg"></span>
+  </div>
+ </form>
+</section>
+
+<style>
+.sheet{background:#fff;color:#111;max-width:860px;margin:0 auto;border:1px solid #c7cad8;font-size:17px}
+.sheet table{width:100%;border-collapse:collapse;table-layout:fixed}
+.sheet td,.sheet th{border:1px solid #c7cad8;padding:7px 9px;vertical-align:top;overflow-wrap:anywhere}
+.sheet .t1{font-family:Prompt,sans-serif;font-size:24px;color:#242960;text-align:center;font-weight:600}
+.sheet .t2{font-family:Prompt,sans-serif;font-size:22px;color:#242960;text-align:center;font-weight:700;width:34%}
+.sheet .lg{display:block;height:64px;width:auto;margin:0 auto 4px}
+.sheet .sb td{background:#242960;color:#fff;font-weight:700;font-family:Prompt,sans-serif}
+.sheet th{background:#dcf1e7;color:#06693A;font-weight:700;text-align:center}
+.sheet .lb{background:#eef0f8;font-weight:700;text-align:center;width:17%}
+.sheet .big{font-size:20px;font-weight:700}
+.sheet .wbox{border:3px solid #b4231f;margin:8px;padding:8px 14px}
+.sheet .wt{color:#b4231f;font-family:Prompt,sans-serif;font-weight:700;font-size:22px}
+.sheet .wbox ul{margin:4px 0 0;padding-left:24px;font-size:19px;font-weight:700}
+.sheet .swg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border-left:1px solid #c7cad8}
+.sheet .swg figure{margin:0;border:1px solid #c7cad8;border-left:0;border-top:0;padding:8px;text-align:center}
+.sheet .swg img{width:100%;height:300px;object-fit:contain;display:block}
+.sheet .swg figcaption{font-size:16px;margin-top:6px}
+.sheet .imgs td{height:360px;text-align:center;vertical-align:middle;padding:6px}
+.sheet .imgs img{width:100%;height:340px;object-fit:contain}
+.sheet .sid{font-size:14px;color:#555;font-weight:400;display:block}
+.pnote{text-align:center;color:var(--mut);font-size:14px;margin:0 0 10px}
+.scrollx{overflow-x:auto}
+</style>
+<section class="pane" id="p-print" hidden>
+ <p class="pnote">จัดหน้าแบบเดียวกับแบบฟอร์มกระดาษ ไม่มีราคา · <button class="btn alt" type="button" onclick="window.print()">พิมพ์ / บันทึก PDF</button></p>
+ <div class="scrollx"><div class="sheet" id="sheet"></div></div>
+</section>
+
+<style>
+.guide{display:grid;gap:14px}
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.gcard h2{font-size:20px;margin-bottom:8px;color:var(--mintInk)}
+.gcard ol,.gcard ul{margin:6px 0 0;padding-left:22px}
+.gcard li{margin:5px 0}
+</style>
+<section class="pane guide" id="p-guide" hidden>
+ <div class="gcard">
+  <h2>ใครกรอก</h2>
+  <ul>
+   <li><b>ผู้ประสานงาน (คนรับลูกค้า)</b> กรอกส่วน 01–05 ตอนรับงาน แล้วส่งใบงานให้ช่างแพทเทิร์น</li>
+   <li><b>ช่างแพทเทิร์น</b> เช็กสเปกในส่วน 02–04 ถ้าข้อมูลไม่พอ ส่งกลับให้ผู้ประสานงานถามลูกค้าก่อนลงมือ</li>
+   <li><b>ผู้ประสานงาน</b> อัปเดตส่วน 06 ทุกครั้งที่ส่งลูกค้าดู หรือลูกค้าให้แก้</li>
+  </ul>
+ </div>
+ <div class="gcard">
+  <h2>กรอกทีละส่วน</h2>
+  <ol>
+   <li><b>01 ข้อมูลการขอขึ้นตัวอย่าง:</b> ชื่อสินค้า/รุ่นตั้งให้ค้นหาเจอง่าย เช่น "SW-Wave วันพีซ" · อ้างอิงงานใส่รหัสออเดอร์ถ้าลูกค้ามัดจำแล้ว หรือเลขใบเสนอราคา · กำหนดส่งคือวันที่ต้องส่งตัวอย่างให้ลูกค้า</li>
+   <li><b>ข้อควรระวัง:</b> ติ๊กเรื่องที่ใช้กับงานนี้ และเขียนเพิ่มได้บรรทัดละเรื่อง กล่องนี้จะขึ้นเป็นกรอบแดงใต้ข้อมูลงานในใบพิมพ์ ช่างต้องอ่านก่อนเริ่ม ถ้าไม่มีอะไรต้องระวัง ไม่ต้องติ๊ก กรอบนี้จะไม่แสดง</li>
+   <li><b>02 ผ้าและวัตถุดิบ (กันหยิบผ้าผิด):</b> ทุกแถวต้องมี 4 อย่างที่ใช้ยืนยันผ้า คือ <b>รหัสผ้า</b> (รหัสเดียวกับที่ติดม้วนและในชีตสต๊อก) <b>สี + รหัสสี</b> <b>ล็อต/ม้วน และที่เก็บ</b> และ <b>รูปผ้าจริงหรือสวอตช์</b> ห้ามเขียนแค่ "ผ้าน้ำเงิน" เพราะผ้าน้ำเงินมีหลายเฉด · ช่องผู้จัดหาใส่ "Formko สั่งจีน" "ร้านในไทย" หรือ "ลูกค้าส่งมา" · ถ้ายังไม่มีผ้าจริง เขียนในชื่อผ้าว่า "ใช้ผ้าสเปกเดียวกันแทน"</li>
+   <li><b>เช็กผ้าก่อนตัด:</b> ช่างตัดหยิบผ้าแล้วเทียบกับรหัส สี ล็อต และรูปในใบงาน ตรงครบค่อยติ๊กและลงชื่อ ถ้าไม่ตรงห้ามตัด ให้แจ้งผู้ประสานงานก่อน</li>
+   <li><b>03 ไซส์ตัวอย่าง:</b> ใส่สัดส่วนตัวจริงที่ใช้วัด (อก เอว สะโพก) เลือกหน่วยทุกแถว จะได้ไม่สับสนระหว่าง ซม. กับนิ้ว</li>
+   <li><b>04 อุปกรณ์ตกแต่ง / อะไหล่:</b> ตำแหน่งให้เขียนชัด เช่น "อกซ้าย ห่างตะเข็บไหล่ 7 ซม." ไม่มีรายการไหนให้เว้นว่างไว้ · ตัวอย่างอ้างอิงคือของจริงที่ลูกค้าให้มาเทียบ</li>
+   <li><b>05 รูปอ้างอิง:</b> ใส่อย่างน้อยด้านหน้ากับด้านหลัง ถ้ามีสกรีนหรือปัก ใส่รูปลายด้วย</li>
+   <li><b>06 ผลตัวอย่าง:</b> เปลี่ยนสถานะทุกครั้ง ถ้าลูกค้าให้แก้ เขียนลงหมายเหตุให้ครบในใบ ไม่ใช่ "ตามที่คุยในไลน์"</li>
+  </ol>
+ </div>
+ <div class="gcard">
+  <h2>ช่องที่มี * ต้องกรอก</h2>
+  <p style="margin:0">ลูกค้า / แบรนด์ · วันที่ขอ · ชื่อสินค้า / รุ่น · ประเภทสินค้า · กำหนดส่ง · รหัสผ้าหลัก · ไซส์อย่างน้อย 1 แถว</p>
+ </div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+// ใส่ URL ของ Web app จาก Apps Script (Deploy > Web app) ตรงนี้
+const SCRIPT_URL='';
+let SID='';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const thDate=v=>{if(!v)return'';const [y,m,d]=v.split('-');return `${+d}/${+m}/${+y+543}`};
+const COLS={
+ fab:[['code','รหัสผ้า'],['type','ชื่อ / ชนิดผ้า'],['color','สี / รหัสสี'],['lot','ล็อต / ม้วน / ที่เก็บ'],['qty','จำนวน / หน่วย'],['src','ผู้จัดหา']],
+ size:[['qty','จำนวน (ตัว)'],['chest','อก'],['waist','เอว'],['hip','สะโพก'],['unit','หน่วยวัด']],
+ acc:[['det','รายละเอียด / รหัส'],['cs','สี / ขนาด'],['pos','ตำแหน่ง'],['qty','จำนวน / หน่วย']]
+};
+const NAME={fab:'รายการ',size:'ไซส์',acc:'รายการ'};
+const blank=()=>({fab:[{n:'ผ้าหลัก'},{n:'ผ้าซับใน'},{n:'วัตถุดิบอื่น ๆ'}],size:[{n:'',unit:'ซม.'},{n:'',unit:'ซม.'},{n:'',unit:'ซม.'}],acc:[{n:'สกรีน'},{n:'ปัก'},{n:'อะไหล่'},{n:'ตัวอย่างอ้างอิง'}],pics:{}});
+let S=blank();
+const WARN=['ระวังทิศทางยืดของผ้า ตัดตามแนวยืด','ระวังทิศทางลาย / ลายต้องต่อกัน','ระวังด้านหน้า-ด้านหลังผ้า','ห้ามรีดร้อน ใช้ความร้อนต่ำ','ผ้าลื่น ระวังเลื่อนตอนตัด','ผ้าสีตก ห้ามวางทับผ้าสีอ่อน','ตำแหน่งสกรีน / ปักต้องตรงตามรูป','ใช้ด้ายยืด และสีด้ายตามผ้า'];
+const PICS=[['front','ด้านหน้า'],['back','ด้านหลัง'],['detail','สกรีน / อะไหล่']];
+
+function field(k,i,c,label,v){
+ if(c==='unit')return `<label>${label}<select data-k="${k}" data-i="${i}" data-c="${c}">${['ซม.','นิ้ว'].map(u=>`<option${u===v?' selected':''}>${u}</option>`).join('')}</select></label>`;
+ return `<label>${label}<input data-k="${k}" data-i="${i}" data-c="${c}" value="${esc(v)}"></label>`;
+}
+function drawRows(k){
+ $(k+'List').innerHTML=S[k].map((r,i)=>`<div class="row"><div class="rh"><input aria-label="${NAME[k]}" data-k="${k}" data-i="${i}" data-c="n" value="${esc(r.n)}" placeholder="${k==='size'?'ไซส์ เช่น M':'ชื่อรายการ'}"><button class="x" type="button" data-del="${k}" data-i="${i}">ลบ</button></div><div class="rb">${COLS[k].map(([c,l])=>field(k,i,c,l,r[c])).join('')}${k==='fab'?`<label>รูปผ้าจริง / สวอตช์<input type="file" accept="image/*" data-fabimg="${i}"></label>${r.img?`<img class="sw" src="${r.img}" alt="รูปผ้า ${esc(r.n)}">`:''}`:''}</div></div>`).join('');
+}
+function drawPics(){
+ $('pics').innerHTML=PICS.map(([k,l])=>`<div class="pic"><div class="ph">${l}</div><input type="file" accept="image/*" data-pic="${k}" aria-label="รูป${l}">${S.pics[k]?`<img src="${S.pics[k]}" alt="รูป${l}">`:''}</div>`).join('');
+}
+function drawWarn(){$('wlist').innerHTML=WARN.map((w,i)=>`<label><input type="checkbox" id="w${i}"> ${w}</label>`).join('')}
+drawWarn();
+function drawAll(){['fab','size','acc'].forEach(drawRows);drawPics()}
+
+function shrink(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.88))};im.src=r.result};r.readAsDataURL(file)}
+function fields(){const o={};document.querySelectorAll('#f [id]').forEach(e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.tagName)&&e.type!=='file')o[e.id]=e.type==='checkbox'?e.checked:e.value});return o}
+function save(){window.claude?.hot?.snapshot?.(()=>({fab:S.fab,size:S.size,acc:S.acc,f:fields()}))}
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2400)}
+const v=id=>$(id).value.trim();
+
+function sheet(){
+ const cell=x=>esc(x||'');
+ const sid=SID||'รหัสออกหลังบันทึก';
+ const info=[['ลูกค้า / แบรนด์',v('cust'),'วันที่ขอ',thDate(v('dReq'))],['ชื่อสินค้า / รุ่น',v('prod'),'สี',v('color')],['ประเภทสินค้า',v('ptype'),'กำหนดส่ง',thDate(v('dDue'))],['สถานที่ผลิต',v('place'),'อ้างอิงงาน',v('ref')]];
+ const tbl=(k,head)=>`<tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>`+S[k].map(r=>`<tr><td class="lb">${cell(r.n)}</td>${COLS[k].map(([c])=>`<td>${cell(r[c])}</td>`).join('')}</tr>`).join('');
+ $('sheet').innerHTML=`<table>
+ <tr><td class="t1" colspan="4">แบบฟอร์มขอขึ้นตัวอย่าง</td><td class="t2" colspan="2"><img class="lg" src="${$('logo').src}" alt="โลโก้ Formko">FORMKO GARMENT<span class="sid">${esc(sid)}</span></td></tr>
+ <tr class="sb"><td colspan="6">01&nbsp;&nbsp; ข้อมูลการขอขึ้นตัวอย่าง</td></tr>
+ ${info.map(([a,b,c,d])=>`<tr><td class="lb">${a}</td><td colspan="2"${a==='ชื่อสินค้า / รุ่น'?' class="big"':''}>${cell(b)}</td><td class="lb">${c}</td><td colspan="2"${c==='กำหนดส่ง'?' class="big"':''}>${cell(d)}</td></tr>`).join('')}
+ </table>${(()=>{const ws=WARN.filter((w,i)=>$('w'+i).checked);const more=v('warnMore');return ws.length||more?`<div class="wbox"><div class="wt">⚠ ข้อควรระวัง</div><ul>${ws.map(w=>`<li>${w}</li>`).join('')}${more?more.split('\n').filter(Boolean).map(m=>`<li>${cell(m)}</li>`).join(''):''}</ul></div>`:''})()}<table>
+ <tr class="sb"><td colspan="7">02&nbsp;&nbsp; ผ้าและวัตถุดิบ</td></tr><tr>${['รายการ','รหัสผ้า','ชื่อ / ชนิด','สี / รหัสสี','ล็อต / ที่เก็บ','จำนวน','ผู้จัดหา'].map(h=>`<th>${h}</th>`).join('')}</tr>${S.fab.map(r=>`<tr><td class="lb">${cell(r.n)}</td><td class="big">${cell(r.code)}</td>${['type','color','lot','qty','src'].map(c=>`<td>${cell(r[c])}</td>`).join('')}</tr>`).join('')}
+ ${S.fab.some(r=>r.img)?`</table><div class="swg">${S.fab.filter(r=>r.img).map(r=>`<figure><img src="${r.img}" alt="รูปผ้า ${cell(r.n)}"><figcaption><b>${cell(r.n)}</b> · ${cell(r.code)} · ${cell(r.color)}</figcaption></figure>`).join('')}</div><table>`:''}
+ <tr><td class="lb">เช็กผ้าก่อนตัด</td><td colspan="6">${$('fabOk').checked?'☑ ตรงกับใบงาน':'☐ ตรงกับใบงาน'} &nbsp;&nbsp; ผู้เช็ก: ${cell(v('fabBy'))||'....................'} &nbsp;&nbsp; วันที่: ${thDate(v('fabDate'))||'..........'}</td></tr>
+ </table><table>
+ <tr class="sb"><td colspan="6">03&nbsp;&nbsp; ไซส์ตัวอย่าง</td></tr>${tbl('size',['ไซส์ตัวอย่าง','จำนวน (ตัว)','อก','เอว','สะโพก','หน่วยวัด'])}
+ </table><table>
+ <tr class="sb"><td colspan="5">04&nbsp;&nbsp; อุปกรณ์ตกแต่ง / อะไหล่ และตัวอย่างอ้างอิง</td></tr>${tbl('acc',['รายการ','รายละเอียด / รหัส','สี / ขนาด','ตำแหน่ง','จำนวน / หน่วย'])}
+ </table><table class="imgs">
+ <tr class="sb"><td colspan="3">05&nbsp;&nbsp; รูปอ้างอิง</td></tr>
+ <tr>${PICS.map(([,l])=>`<th>${l}</th>`).join('')}</tr>
+ <tr>${PICS.map(([k,l])=>`<td>${S.pics[k]?`<img src="${S.pics[k]}" alt="รูป${l}">`:''}</td>`).join('')}</tr>
+ </table><table>
+ <tr class="sb"><td colspan="4">06&nbsp;&nbsp; ผู้รับผิดชอบและผลตัวอย่าง</td></tr>
+ <tr><td class="lb">ผู้ขอ</td><td>${cell(v('by'))}</td><td class="lb">ช่างแพทเทิร์น</td><td>${cell(v('pat'))}</td></tr>
+ <tr><td class="lb">สถานะ</td><td colspan="3">${cell(v('status'))}</td></tr>
+ <tr><td class="lb">หมายเหตุ</td><td colspan="3" class="big" style="font-weight:600">${cell(v('note')).replace(/\n/g,'<br>')}</td></tr>
+ </table>`;
+}
+
+function show(p){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));document.querySelectorAll('.pane').forEach(x=>x.hidden=x.id!=='p-'+p);if(p==='print')sheet()}
+
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.p)});
+$('toPrint').addEventListener('click',()=>show('print'));
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.k){S[t.dataset.k][t.dataset.i][t.dataset.c]=t.value}save()});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.k){S[t.dataset.k][t.dataset.i][t.dataset.c]=t.value;save()}
+ if(t.dataset.fabimg&&t.files[0]){const i=+t.dataset.fabimg;shrink(t.files[0],u=>{S.fab[i].img=u;drawRows('fab');save()})}
+ if(t.dataset.pic&&t.files[0]){const k=t.dataset.pic;shrink(t.files[0],u=>{S.pics[k]=u;drawPics()})}});
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.dataset.add){S[t.dataset.add].push(t.dataset.add==='size'?{n:'',unit:'ซม.'}:{n:''});drawRows(t.dataset.add);save()}
+ if(t.dataset.del){S[t.dataset.del].splice(+t.dataset.i,1);drawRows(t.dataset.del);save()}});
+
+$('f').addEventListener('submit',e=>{e.preventDefault();
+ const miss=[...$('f').querySelectorAll('[required]')].filter(x=>!x.value.trim());
+ const noFab=!(S.fab[0]?.code||'').trim(), noSize=!S.size.some(r=>(r.n||'').trim());
+ const n=miss.length+noFab+noSize;
+ if(n){$('msg').textContent=`ยังขาด ${n} ช่องที่ต้องกรอก`;$('msg').style.color='var(--warn)';(miss[0]||document.querySelector('[data-k=fab]'))?.focus();return}
+ if(!SCRIPT_URL){$('msg').textContent='ยังไม่ได้ใส่ SCRIPT_URL ในไฟล์ index.html';$('msg').style.color='var(--warn)';return}
+ const btn=e.submitter||$('f').querySelector('[type=submit]');btn.disabled=true;$('msg').style.color='';$('msg').textContent='กำลังบันทึก... อย่าปิดหน้านี้';
+ SID='';sheet();
+ const warns=WARN.filter((w,i)=>$('w'+i).checked);if(v('warnMore'))warns.push(...v('warnMore').split('\n').filter(Boolean));
+ const payload={sheetHtml:'',f:fields(),warns,fab:S.fab,size:S.size,acc:S.acc,pics:S.pics,css:[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n')};
+ sheet();payload.sheetHtml=$('sheet').outerHTML;fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify(payload)}).then(r=>r.json()).then(d=>{
+  if(!d.ok)throw new Error(d.error||'บันทึกไม่สำเร็จ');
+  SID=d.id;$('msg').innerHTML=`บันทึกแล้ว รหัส <b>${esc(d.id)}</b> · <a href="${esc(d.folderUrl)}" target="_blank" rel="noopener">เปิดโฟลเดอร์งาน</a> · <a href="${esc(d.pdfUrl)}" target="_blank" rel="noopener">เปิด PDF</a>`;
+  toast('บันทึกลง Google Sheet + Drive แล้ว');show('print');
+ }).catch(err=>{$('msg').textContent='บันทึกไม่สำเร็จ: '+err.message;$('msg').style.color='var(--warn)'}).finally(()=>{btn.disabled=false});
+});
+$('doPrint').addEventListener('click',()=>{show('print');setTimeout(()=>window.print(),50)});
+
+$('demo').addEventListener('click',()=>{
+ Object.entries({cust:'แบรนด์ตัวอย่าง A',dReq:'2026-12-22',prod:'SW-Wave วันพีซ',color:'น้ำเงิน / ขาว ลายคลื่น',ptype:'ชุดว่ายน้ำ',dDue:'2027-01-05',place:'ในโรงงาน Formko',ref:'QT-2612-031',by:'ผู้ประสานงาน',pat:'ช่างแพทเทิร์น',status:'รอทำแพทเทิร์น',note:'สายไขว้หลัง ปรับความยาวได้\nเสริมฟองน้ำถอดได้'}).forEach(([k,x])=>$(k).value=x);
+ S.fab=[{n:'ผ้าหลัก',code:'FB-NY80-NV03',type:'Nylon 80/20 (ใช้ผ้าสเปกเดียวกันแทน)',color:'น้ำเงิน NV03',lot:'ล็อต 2611-A ม้วน 2 · ชั้น 4 ชั้นวาง B',qty:'1 หลา',src:'Formko สั่งจีน'},{n:'ผ้าซับใน',code:'FB-MS-WH01',type:'Mesh ซับ',color:'ขาว WH01',lot:'ม้วน 1 · ชั้น 4 ชั้นวาง C',qty:'0.5 หลา',src:'ร้านในไทย'},{n:'วัตถุดิบอื่น ๆ',code:'AC-FOAM-SK',type:'ฟองน้ำเสริมทรง',color:'เนื้อ',lot:'กล่องอุปกรณ์ 3',qty:'1 คู่',src:'สต๊อกโรงงาน'}];
+ S.size=[{n:'M',qty:'2',chest:'86',waist:'68',hip:'92',unit:'ซม.'},{n:'L',qty:'1',chest:'90',waist:'72',hip:'96',unit:'ซม.'}];
+ S.acc=[{n:'สกรีน',det:'โลโก้แบรนด์ DFT',cs:'ขาว 4×2 ซม.',pos:'สะโพกซ้ายด้านหน้า',qty:'1 จุด'},{n:'ปัก'},{n:'อะไหล่',det:'ตะขอปรับสาย',cs:'ทอง 12 มม.',pos:'สายไหล่หลัง',qty:'2 ชิ้น'},{n:'ตัวอย่างอ้างอิง',det:'ตัวอย่างลูกค้าส่งมา 1 ตัว',pos:'ดูทรงขาเว้า'}];
+ [0,2,3,6].forEach(i=>$('w'+i).checked=true);$('warnMore').value='ขาเว้าต้องเท่ากันสองข้าง ลูกค้าเน้นมาก';
+ drawAll();save();toast('เติมข้อมูลตัวอย่างแล้ว ลองเปิดแท็บ "ใบงานพร้อมพิมพ์"');
+});
+$('clear').addEventListener('click',()=>{$('f').reset();S=blank();$('dReq').value=today();drawAll();save()});
+
+function start(d){if(d?.fab)S.fab=d.fab;if(d?.size)S.size=d.size;if(d?.acc)S.acc=d.acc;if(d?.f)Object.entries(d.f).forEach(([k,x])=>{const e=$(k);if(!e)return;if(e.type==='checkbox')e.checked=!!x;else e.value=x});if(!$('dReq').value)$('dReq').value=today();drawAll()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
